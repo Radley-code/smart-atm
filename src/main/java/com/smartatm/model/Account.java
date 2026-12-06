@@ -126,6 +126,32 @@ public abstract class Account {
                 fee > 0 ? "Cash withdrawal (fee " + fee + " FCFA)" : "Cash withdrawal");
     }
 
+    // ---------- Transfers (called by BankService, always as a pair) ----------
+
+    /** Takes money out of this account as the sending side of a transfer. */
+    public void transferOut(long amount, String toCard) throws InsufficientFundsException {
+        requirePositive(amount);
+        if (balance - amount < getMinimumBalance()) {
+            throw new InsufficientFundsException("Insufficient funds. You must keep at least "
+                    + getMinimumBalance() + " FCFA in this account.");
+        }
+        balance -= amount;
+        record(TransactionType.TRANSFER_OUT, amount, "Transfer to " + maskCardNumber(toCard));
+    }
+
+    /** Adds money to this account as the receiving side of a transfer. */
+    public void transferIn(long amount, String fromCard) {
+        requirePositive(amount);
+        balance += amount;
+        record(TransactionType.TRANSFER_IN, amount, "Transfer from " + maskCardNumber(fromCard));
+    }
+
+    /** Hides all but the last 4 digits, e.g. "************4444". */
+    public static String maskCardNumber(String cardNumber) {
+        return "*".repeat(Math.max(0, cardNumber.length() - 4))
+                + cardNumber.substring(Math.max(0, cardNumber.length() - 4));
+    }
+
     // ---------- History ----------
 
     /** The last n transactions, oldest first. Uses a Stream: skip everything except the final n. */
