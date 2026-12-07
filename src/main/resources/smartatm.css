@@ -22,147 +22,210 @@
     -color-accent-emphasis: #C8A15A;
 }
 
-.sa-app-bg { -fx-background-color: linear-gradient(to bottom right, #0D1630, #0A1020 55%, #070B16); }
-.sa-brand { -fx-background-color: linear-gradient(to bottom right, #12204A, #0B1428 60%, #070B16); }
+.sa-app-bg {
+    -fx-background-color: linear-gradient(to bottom right, #0D1630, #0A1020 55%, #070B16);
+    background-color: linear-gradient(to bottom right, #0D1630, #0A1020 55%, #070B16);
+}
+.sa-brand {
+    -fx-background-color: linear-gradient(to bottom right, #12204A, #0B1428 60%, #070B16);
+    background-color: linear-gradient(to bottom right, #12204A, #0B1428 60%, #070B16);
+}
 
 /* ---------- Surfaces ---------- */
 .sa-card {
-    -fx-background-color: -sa-surface;
-    -fx-background-radius: 16;
-    -fx-border-color: -sa-line;
-    -fx-border-radius: 16;
-    -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 30, 0.15, 0, 10);
+    -fx-background-color: rgba(16,26,46,0.94); background-color: rgba(16,26,46,0.94);
+    -fx-background-radius: 16; border-radius: 16;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 16; border-radius: 16;
+    -fx-border-width: 1; border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 20, 0.12, 0, 6);
+}
+.sa-login-card {
+    -fx-background-color: rgba(16,26,46,0.96); background-color: rgba(16,26,46,0.96);
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-width: 1; border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 30, 0.15, 0, 10);
 }
 .sa-header {
-    -fx-background-color: rgba(16,26,46,0.92);
+    -fx-background-color: rgba(16,26,46,0.93); background-color: rgba(16,26,46,0.93);
     -fx-border-color: transparent transparent -sa-line transparent;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 14 28;
+    border-color: transparent transparent -sa-line transparent;
+    -fx-border-width: 0 0 1 0; border-width: 0 0 1 0;
+    -fx-padding: 14 28; padding: 14 28;
 }
 .sa-sidebar {
-    -fx-background-color: rgba(10,16,32,0.55);
+    -fx-background-color: rgba(10,16,32,0.9); background-color: rgba(10,16,32,0.9);
     -fx-border-color: transparent -sa-line transparent transparent;
-    -fx-border-width: 0 1 0 0;
+    border-color: transparent -sa-line transparent transparent;
+    -fx-border-width: 0 1 0 0; border-width: 0 1 0 0;
 }
 
 /* ---------- Typography ---------- */
-.sa-title { -fx-text-fill: -sa-text; -fx-font-size: 24px; -fx-font-weight: bold; }
-.sa-muted { -fx-text-fill: -sa-muted; -fx-font-size: 13px; }
-.sa-muted-small { -fx-text-fill: -sa-muted; -fx-font-size: 11.5px; }
-.sa-eyebrow { -fx-text-fill: -sa-brass; -fx-font-size: 11px; -fx-font-weight: bold; }
-.sa-balance { -fx-text-fill: -sa-text; -fx-font-size: 46px; -fx-font-weight: bold; }
-.sa-tagline { -fx-text-fill: -sa-muted; -fx-font-size: 16px; }
-.sa-point { -fx-text-fill: #B9C3D6; -fx-font-size: 13px; }
-.sa-word-a { -fx-text-fill: -sa-text; -fx-font-weight: bold; }
-.sa-word-b { -fx-text-fill: -sa-brass; -fx-font-weight: bold; }
-.sa-error { -fx-text-fill: -sa-danger; -fx-font-size: 13px; }
-.sa-row-title { -fx-text-fill: -sa-text; -fx-font-size: 14px; }
-.sa-in { -fx-text-fill: -sa-success; -fx-font-weight: bold; -fx-font-size: 14px; }
-.sa-out { -fx-text-fill: -sa-danger; -fx-font-weight: bold; -fx-font-size: 14px; }
+.sa-title { -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 24px; font-size: 24px; -fx-font-weight: bold; font-weight: bold; }
+.sa-muted { -fx-text-fill: -sa-muted; color: -sa-muted; -fx-font-size: 13px; font-size: 13px; }
+.sa-muted-small { -fx-text-fill: -sa-muted; color: -sa-muted; -fx-font-size: 11.5px; font-size: 11.5px; }
+.sa-eyebrow { -fx-text-fill: -sa-brass; color: -sa-brass; -fx-font-size: 11px; font-size: 11px; -fx-font-weight: bold; font-weight: bold; }
+.sa-balance { -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 46px; font-size: 46px; -fx-font-weight: bold; font-weight: bold; }
+.sa-tagline { -fx-text-fill: -sa-muted; color: -sa-muted; -fx-font-size: 16px; font-size: 16px; }
+.sa-point { -fx-text-fill: #B9C3D6; color: #B9C3D6; -fx-font-size: 13px; font-size: 13px; }
+.sa-word-a { -fx-text-fill: -sa-text; color: -sa-text; -fx-font-weight: bold; font-weight: bold; }
+.sa-word-b { -fx-text-fill: -sa-brass; color: -sa-brass; -fx-font-weight: bold; font-weight: bold; }
+.sa-error { -fx-text-fill: -sa-danger; color: -sa-danger; -fx-font-size: 13px; font-size: 13px; }
+.sa-row-title { -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 14px; font-size: 14px; }
+.sa-in { -fx-text-fill: -sa-success; color: -sa-success; -fx-font-weight: bold; font-weight: bold; -fx-font-size: 14px; font-size: 14px; }
+.sa-out { -fx-text-fill: -sa-danger; color: -sa-danger; -fx-font-weight: bold; font-weight: bold; -fx-font-size: 14px; font-size: 14px; }
 .sa-badge {
-    -fx-text-fill: -sa-brass; -fx-font-size: 10.5px; -fx-font-weight: bold;
-    -fx-background-color: rgba(200,161,90,0.12); -fx-background-radius: 999; -fx-padding: 3 10;
+    -fx-text-fill: -sa-brass; color: -sa-brass; -fx-font-size: 10.5px; font-size: 10.5px; -fx-font-weight: bold; font-weight: bold;
+    -fx-background-color: rgba(200,161,90,0.12); background-color: rgba(200,161,90,0.12);
+    -fx-background-radius: 999; border-radius: 999; -fx-padding: 3 10; padding: 3 10;
 }
 
 /* ---------- Inputs ---------- */
 .text-field.sa-field, .password-field.sa-field {
-    -fx-background-color: -sa-ink;
+    -fx-background-color: rgba(10,16,32,0.95); background-color: rgba(10,16,32,0.95);
     -fx-background-insets: 0;
-    -fx-background-radius: 10;
-    -fx-border-color: -sa-line;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
-    -fx-text-fill: -sa-text;
+    -fx-background-radius: 10; border-radius: 10;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 10; border-radius: 10;
+    -fx-border-width: 1; border-width: 1;
+    -fx-text-fill: -sa-text; color: -sa-text;
     -fx-prompt-text-fill: #5C6A85;
-    -fx-padding: 12 14;
-    -fx-font-size: 15px;
+    -fx-padding: 12 14; padding: 12 14;
+    -fx-font-size: 15px; font-size: 15px;
 }
 .text-field.sa-field:focused, .password-field.sa-field:focused {
-    -fx-border-color: -sa-brass;
-    -fx-background-color: -sa-ink;
+    border-color: -sa-brass;
+    -fx-background-color: rgba(10,16,32,0.98);
+    background-color: rgba(10,16,32,0.98);
 }
 
 /* ---------- Buttons ---------- */
 .button.sa-primary {
-    -fx-background-color: -sa-brass; -fx-background-insets: 0; -fx-background-radius: 10;
-    -fx-text-fill: #1A1405; -fx-font-weight: bold; -fx-font-size: 14px;
-    -fx-padding: 13 22; -fx-cursor: hand;
+    -fx-background-color: -sa-brass; background-color: -sa-brass;
+    -fx-background-insets: 0; -fx-background-radius: 10; border-radius: 10;
+    -fx-text-fill: #1A1405; color: #1A1405; -fx-font-weight: bold; font-weight: bold; -fx-font-size: 14px; font-size: 14px;
+    -fx-padding: 13 22; padding: 13 22; -fx-cursor: hand; cursor: hand;
 }
-.button.sa-primary:hover { -fx-background-color: derive(-sa-brass, 14%); }
-.button.sa-primary:pressed { -fx-background-color: -sa-brass-dim; }
-.button.sa-primary:disabled { -fx-opacity: 0.45; }
+.button.sa-primary:hover {
+    -fx-background-color: derive(-sa-brass, 12%); background-color: derive(-sa-brass, 12%);
+}
+.button.sa-primary:pressed {
+    -fx-background-color: -sa-brass-dim; background-color: -sa-brass-dim;
+}
+.button.sa-primary:disabled { -fx-opacity: 0.45; opacity: 0.45; }
 
 .button.sa-ghost {
-    -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 10;
-    -fx-border-color: -sa-line; -fx-border-radius: 10;
-    -fx-text-fill: -sa-text; -fx-padding: 9 18; -fx-cursor: hand;
+    -fx-background-color: transparent; background-color: transparent;
+    -fx-background-insets: 0; -fx-background-radius: 10; border-radius: 10;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 10; border-radius: 10;
+    -fx-text-fill: -sa-text; color: -sa-text; -fx-padding: 9 18; padding: 9 18; -fx-cursor: hand; cursor: hand;
 }
-.button.sa-ghost:hover { -fx-background-color: rgba(255,255,255,0.05); -fx-border-color: -sa-brass; }
+.button.sa-ghost:hover {
+    -fx-background-color: rgba(34,49,77,0.3); background-color: rgba(34,49,77,0.3);
+    -fx-border-color: -sa-brass; border-color: -sa-brass;
+}
 
 .button.sa-chip {
-    -fx-background-color: -sa-raised; -fx-background-insets: 0; -fx-background-radius: 999;
-    -fx-border-color: -sa-line; -fx-border-radius: 999;
-    -fx-text-fill: -sa-text; -fx-font-size: 13px; -fx-padding: 8 16; -fx-cursor: hand;
+    -fx-background-color: -sa-raised; background-color: -sa-raised;
+    -fx-background-insets: 0; -fx-background-radius: 999; border-radius: 999;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 999; border-radius: 999;
+    -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 13px; font-size: 13px; -fx-padding: 8 16; padding: 8 16; -fx-cursor: hand; cursor: hand;
 }
-.button.sa-chip:hover { -fx-border-color: -sa-brass; -fx-text-fill: -sa-brass; }
+.button.sa-chip:hover {
+    -fx-border-color: -sa-brass; border-color: -sa-brass;
+    -fx-text-fill: -sa-brass; color: -sa-brass;
+}
 
 .button.sa-key {
-    -fx-background-color: -sa-raised; -fx-background-insets: 0; -fx-background-radius: 12;
-    -fx-border-color: -sa-line; -fx-border-radius: 12;
-    -fx-text-fill: -sa-text; -fx-font-size: 16px; -fx-font-weight: bold;
-    -fx-padding: 12 0; -fx-cursor: hand;
+    -fx-background-color: -sa-raised; background-color: -sa-raised;
+    -fx-background-insets: 0; -fx-background-radius: 12; border-radius: 12;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 12; border-radius: 12;
+    -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 16px; font-size: 16px; -fx-font-weight: bold; font-weight: bold;
+    -fx-padding: 12 0; padding: 12 0; -fx-cursor: hand; cursor: hand;
 }
-.button.sa-key:hover { -fx-border-color: -sa-brass; }
-.button.sa-key:pressed { -fx-background-color: #1E2F50; }
+.button.sa-key:hover {
+    -fx-border-color: -sa-brass; border-color: -sa-brass;
+}
+.button.sa-key:pressed {
+    -fx-background-color: rgba(16,26,46,0.95); background-color: rgba(16,26,46,0.95);
+}
 
 .button.sa-nav {
-    -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 10;
-    -fx-text-fill: -sa-muted; -fx-font-size: 14px; -fx-padding: 12 16; -fx-cursor: hand;
-    -fx-border-color: transparent transparent transparent transparent; -fx-border-width: 0 0 0 3;
+    -fx-background-color: transparent; background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 10; border-radius: 10;
+    -fx-text-fill: -sa-muted; color: -sa-muted; -fx-font-size: 14px; font-size: 14px; -fx-padding: 12 16; padding: 12 16; -fx-cursor: hand; cursor: hand;
+    -fx-border-color: transparent transparent transparent transparent; border-color: transparent transparent transparent transparent; -fx-border-width: 0 0 0 3; border-width: 0 0 0 3;
 }
-.button.sa-nav:hover { -fx-background-color: rgba(255,255,255,0.05); -fx-text-fill: -sa-text; }
+.button.sa-nav:hover {
+    -fx-background-color: rgba(34,49,77,0.25); background-color: rgba(34,49,77,0.25);
+    -fx-text-fill: -sa-text; color: -sa-text;
+}
 .button.sa-nav.sa-active {
-    -fx-background-color: rgba(200,161,90,0.10); -fx-text-fill: -sa-brass; -fx-font-weight: bold;
+    -fx-background-color: rgba(200,161,90,0.12); background-color: rgba(200,161,90,0.12);
+    -fx-text-fill: -sa-brass; color: -sa-brass; -fx-font-weight: bold; font-weight: bold;
     -fx-border-color: transparent transparent transparent -sa-brass;
+    border-color: transparent transparent transparent -sa-brass;
 }
 
 /* ---------- Progress bar (daily limit) ---------- */
 .progress-bar.sa-limit > .track {
-    -fx-background-color: -sa-ink; -fx-background-insets: 0; -fx-background-radius: 6; -fx-pref-height: 10;
+    -fx-background-color: rgba(10,16,32,0.85); background-color: rgba(10,16,32,0.85);
+    -fx-background-insets: 0; -fx-background-radius: 6; border-radius: 6; -fx-pref-height: 10;
 }
 .progress-bar.sa-limit > .bar {
-    -fx-background-color: -sa-brass; -fx-background-insets: 0; -fx-background-radius: 6;
-    -fx-padding: 5; -fx-pref-height: 10;
+    -fx-background-color: -sa-brass; background-color: -sa-brass;
+    -fx-background-insets: 0; -fx-background-radius: 6; border-radius: 6;
+    -fx-padding: 5; padding: 5; -fx-pref-height: 10;
 }
 
 /* ---------- Statement rows ---------- */
 .sa-row {
-    -fx-padding: 13 4;
+    -fx-padding: 13 4; padding: 13 4;
     -fx-border-color: transparent transparent -sa-line transparent;
-    -fx-border-width: 0 0 1 0;
+    border-color: transparent transparent -sa-line transparent;
+    -fx-border-width: 0 0 1 0; border-width: 0 0 1 0;
 }
-.sa-ico { -fx-background-radius: 19; -fx-font-size: 16px; -fx-font-weight: bold; }
-.sa-ico.in { -fx-background-color: rgba(79,174,134,0.16); -fx-text-fill: -sa-success; }
-.sa-ico.out { -fx-background-color: rgba(217,112,106,0.16); -fx-text-fill: -sa-danger; }
-.sa-ico.neutral { -fx-background-color: rgba(141,153,176,0.16); -fx-text-fill: -sa-muted; }
+.sa-ico {
+    -fx-background-radius: 19; border-radius: 19; -fx-font-size: 16px; font-size: 16px; -fx-font-weight: bold; font-weight: bold;
+}
+.sa-ico.in {
+    -fx-background-color: rgba(79,174,134,0.16); background-color: rgba(79,174,134,0.16);
+    -fx-text-fill: -sa-success; color: -sa-success;
+}
+.sa-ico.out {
+    -fx-background-color: rgba(217,112,106,0.16); background-color: rgba(217,112,106,0.16);
+    -fx-text-fill: -sa-danger; color: -sa-danger;
+}
+.sa-ico.neutral {
+    -fx-background-color: rgba(141,153,176,0.16); background-color: rgba(141,153,176,0.16);
+    -fx-text-fill: -sa-muted; color: -sa-muted;
+}
 
 /* ---------- Receipt (paper) ---------- */
 .sa-receipt {
-    -fx-background-color: #F3EEE2; -fx-background-radius: 3;
-    -fx-padding: 16 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12, 0.1, 0, 3);
+    -fx-background-color: #F3EEE2; background-color: #F3EEE2; -fx-background-radius: 3; border-radius: 3;
+    -fx-padding: 16 18; padding: 16 18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 12, 0.1, 0, 3);
 }
-.sa-receipt-head { -fx-text-fill: #1F2430; -fx-font-weight: bold; -fx-font-size: 15px; }
+.sa-receipt-head { -fx-text-fill: #1F2430; color: #1F2430; -fx-font-weight: bold; font-weight: bold; -fx-font-size: 15px; font-size: 15px; }
 .sa-receipt-text {
-    -fx-text-fill: #2B2F3A; -fx-font-family: "Consolas", "Courier New", monospace; -fx-font-size: 12px;
+    -fx-text-fill: #2B2F3A; color: #2B2F3A; -fx-font-family: "Consolas", "Courier New", monospace; font-family: "Consolas", "Courier New", monospace; -fx-font-size: 12px; font-size: 12px;
 }
 
 /* ---------- Toast ---------- */
 .sa-toast {
-    -fx-background-color: -sa-raised; -fx-background-radius: 10;
-    -fx-text-fill: -sa-text; -fx-font-size: 14px; -fx-padding: 12 20;
-    -fx-border-color: -sa-line; -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 24, 0.2, 0, 8);
+    -fx-background-color: -sa-raised; background-color: -sa-raised;
+    -fx-background-radius: 10; border-radius: 10;
+    -fx-text-fill: -sa-text; color: -sa-text; -fx-font-size: 14px; font-size: 14px; -fx-padding: 12 20; padding: 12 20;
+    -fx-border-color: -sa-line; border-color: -sa-line;
+    -fx-border-radius: 10; border-radius: 10;
+    -fx-border-width: 1; border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 20, 0.15, 0, 8);
 }
-.sa-toast.sa-ok { -fx-border-color: -sa-success; }
-.sa-toast.sa-bad { -fx-border-color: -sa-danger; }
+.sa-toast.sa-ok {
+    -fx-border-color: -sa-success; border-color: -sa-success;
+}
+.sa-toast.sa-bad {
+    -fx-border-color: -sa-danger; border-color: -sa-danger;
+}
