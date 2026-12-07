@@ -1,14 +1,17 @@
 package com.smartatm.model;
 
-//Import exceptions for account operations from functional requirements
 import com.smartatm.exception.AccountLockedException;
 import com.smartatm.exception.DailyLimitExceededException;
 import com.smartatm.exception.InsufficientFundsException;
 import com.smartatm.exception.InvalidPinException;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HexFormat;
 import java.util.List;
 
 /**
@@ -22,7 +25,7 @@ public abstract class Account {
 
     private final String cardNumber;
     private final String ownerName;
-    private String pin;
+    private String pinHash;            // never the PIN itself
     private long balance;               // FCFA has no cents, so a whole number (long) is exact
     private boolean locked;
     private int failedAttempts;
@@ -40,7 +43,7 @@ public abstract class Account {
         }
         this.cardNumber = cardNumber;
         this.ownerName = ownerName;
-        this.pin = pin;
+        this.pinHash = hashPin(cardNumber, pin);
         this.balance = openingBalance;
     }
 
@@ -68,7 +71,7 @@ public abstract class Account {
         if (locked) {
             throw new AccountLockedException("This card is locked. Please contact your bank.");
         }
-        if (pin.equals(attempt)) {
+        if (pinHash.equals(hashPin(cardNumber, attempt))) {
             failedAttempts = 0;
             return;
         }
@@ -86,7 +89,7 @@ public abstract class Account {
             throws InvalidPinException, AccountLockedException {
         verifyPin(oldPin);
         requireValidPinFormat(newPin);
-        this.pin = newPin;
+        this.pinHash = hashPin(cardNumber, newPin);
         record(TransactionType.PIN_CHANGE, 0, "PIN changed");
     }
 
@@ -173,6 +176,35 @@ public abstract class Account {
     public boolean isLocked() { return locked; }
     public int getFailedAttempts() { return failedAttempts; }
     public long getWithdrawnToday() { return withdrawnToday; }
+    public LocalDate getLastWithdrawalDate() { return lastWithdrawalDate; }
+    public String getPinHash() { return pinHash; }
+
+    // ---------- Used only by the repository when loading from storage ----------
+
+    /** Puts a freshly built account back into the exact state it had when it was saved. */
+    public void restoreState(String pinHash, long balance, boolean locked, int failedAttempts,
+                             long withdrawnToday, LocalDate lastWithdrawalDate,
+                             List<Transaction> history) {
+        this.pinHash = pinHash;
+        this.balance = balance;
+        this.locked = locked;
+        this.failedAttempts = failedAttempts;
+        this.withdrawnToday = withdrawnToday;
+        this.lastWithdrawalDate = lastWithdrawalDate;
+        this.transactions.clear();
+        this.transactions.addAll(history);
+    }
+
+    /** SHA-256 of "cardNumber:pin". The card number acts as a salt. */
+    private static String hashPin(String cardNumber, String pin) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] bytes = digest.digest((cardNumber + ":" + pin).getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(bytes);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is not available", e);
+        }
+    }
 
     // ---------- Internal helpers ----------
 
