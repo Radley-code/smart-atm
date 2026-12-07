@@ -2,7 +2,6 @@ package com.smartatm.ui;
 
 import com.smartatm.model.Account;
 import com.smartatm.model.Transaction;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.FlowPane;
@@ -43,9 +42,7 @@ final class OverviewPanel extends Panel {
 
         VBox recentCard = Ui.card(6, Ui.label("RECENT ACTIVITY", "sa-eyebrow"), recent);
 
-        Button logout = Ui.button("Sign out", "sa-ghost");
-        logout.setOnAction(e -> s.logout().run());
-        FlowPane titleRow = new FlowPane(12, 12, heading("Overview", "Your account at a glance."), logout);
+        FlowPane titleRow = new FlowPane(12, 12, heading("Overview", "Your account at a glance."));
         titleRow.setMaxWidth(Double.MAX_VALUE);
 
         getChildren().addAll(titleRow, balanceCard, middle, recentCard);

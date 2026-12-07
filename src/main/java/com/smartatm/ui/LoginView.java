@@ -6,8 +6,11 @@ import com.smartatm.exception.InvalidPinException;
 import com.smartatm.model.Account;
 import com.smartatm.service.BankService;
 import javafx.animation.Animation;
+import javafx.animation.FadeTransition;
 import javafx.animation.Interpolator;
+import javafx.animation.ParallelTransition;
 import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -71,7 +74,32 @@ final class LoginView extends StackPane {
                 Platform.runLater(cardField::requestFocus);
             }
         });
-        Ui.slideFadeIn(loginCard, 26, 560, 150);
+        // Dramatic entrance: slide up with fade and scale
+        loginCard.setOpacity(0);
+        loginCard.setTranslateY(40);
+        loginCard.setScaleX(0.92);
+        loginCard.setScaleY(0.92);
+
+        FadeTransition cardFade = new FadeTransition(Duration.millis(580), loginCard);
+        cardFade.setFromValue(0);
+        cardFade.setToValue(1);
+        cardFade.setInterpolator(Interpolator.EASE_OUT);
+
+        ScaleTransition cardScale = new ScaleTransition(Duration.millis(580), loginCard);
+        cardScale.setFromX(0.92);
+        cardScale.setToX(1.0);
+        cardScale.setFromY(0.92);
+        cardScale.setToY(1.0);
+        cardScale.setInterpolator(Interpolator.EASE_OUT);
+
+        TranslateTransition cardSlide = new TranslateTransition(Duration.millis(580), loginCard);
+        cardSlide.setFromY(40);
+        cardSlide.setToY(0);
+        cardSlide.setInterpolator(Interpolator.EASE_OUT);
+
+        ParallelTransition cardEnter = new ParallelTransition(cardFade, cardScale, cardSlide);
+        cardEnter.setDelay(Duration.millis(120));
+        cardEnter.play();
     }
 
     // ---------- Left side: brand ----------
@@ -85,16 +113,16 @@ final class LoginView extends StackPane {
         for (int i = 0; i < 4; i++) {
             Circle ring = new Circle(150 + i * 85);
             ring.setFill(Color.TRANSPARENT);
-            ring.setStroke(Color.web("#C8A15A", 0.075 - i * 0.015));
-            ring.setStrokeWidth(1.2);
-            ScaleTransition breathe = new ScaleTransition(Duration.seconds(5 + i * 1.5), ring);
-            breathe.setFromX(0.97);
-            breathe.setToX(1.03);
-            breathe.setFromY(0.97);
-            breathe.setToY(1.03);
+            ring.setStroke(Color.web("#C8A15A", 0.10 - i * 0.02));
+            ring.setStrokeWidth(1.5);
+            ScaleTransition breathe = new ScaleTransition(Duration.seconds(4 + i * 1.2), ring);
+            breathe.setFromX(0.95);
+            breathe.setToX(1.05);
+            breathe.setFromY(0.95);
+            breathe.setToY(1.05);
             breathe.setAutoReverse(true);
             breathe.setCycleCount(Animation.INDEFINITE);
-            breathe.setInterpolator(Interpolator.EASE_BOTH);
+            breathe.setInterpolator(Interpolator.SPLINE(0.4, 0.0, 0.2, 1.0));
             loops.add(breathe);
             pane.getChildren().add(ring);
         }
@@ -159,12 +187,18 @@ final class LoginView extends StackPane {
                 Ui.label("Welcome back", "sa-title"),
                 Ui.label("Enter your card number, then your PIN.", "sa-muted"),
                 cardField, pinField, keypad(), status, signIn);
+        loginCard.getStyleClass().add("sa-login-card");
         loginCard.setPadding(new Insets(28, 30, 26, 30));
         loginCard.setMinWidth(0);
         loginCard.setMaxSize(400, Region.USE_PREF_SIZE);
 
-        ScrollPane loginScroll = new ScrollPane(loginCard);
+        StackPane cardFrame = new StackPane(loginCard);
+        cardFrame.setPadding(new Insets(18, 2, 22, 2));
+        StackPane.setAlignment(loginCard, Pos.CENTER);
+
+        ScrollPane loginScroll = new ScrollPane(cardFrame);
         loginScroll.setFitToWidth(true);
+        loginScroll.setFitToHeight(true);
         loginScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         loginScroll.setMinSize(0, 0);
         loginScroll.setMaxSize(400, Double.MAX_VALUE);

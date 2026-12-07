@@ -5,6 +5,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.beans.property.LongProperty;
@@ -156,15 +157,33 @@ final class Ui {
         both.play();
     }
 
-    /** A quick left-right shake, used to signal a rejected action. */
+    /** A dramatic shake with scale pulse, used to signal a rejected action. */
     static void shake(Node node) {
-        TranslateTransition shake = new TranslateTransition(Duration.millis(55), node);
-        shake.setFromX(-9);
-        shake.setToX(9);
-        shake.setCycleCount(6);
-        shake.setAutoReverse(true);
-        shake.setOnFinished(e -> node.setTranslateX(0));
-        shake.play();
+        // Quick left-right shake
+        TranslateTransition shakeX = new TranslateTransition(Duration.millis(50), node);
+        shakeX.setFromX(-12);
+        shakeX.setToX(12);
+        shakeX.setCycleCount(5);
+        shakeX.setAutoReverse(true);
+        shakeX.setInterpolator(Interpolator.EASE_BOTH);
+
+        // Scale pulse for emphasis
+        ScaleTransition pulse = new ScaleTransition(Duration.millis(100), node);
+        pulse.setFromX(1.0);
+        pulse.setToX(1.03);
+        pulse.setFromY(1.0);
+        pulse.setToY(1.03);
+        pulse.setAutoReverse(true);
+        pulse.setCycleCount(2);
+        pulse.setInterpolator(Interpolator.EASE_BOTH);
+
+        ParallelTransition both = new ParallelTransition(shakeX, pulse);
+        both.setOnFinished(e -> {
+            node.setTranslateX(0);
+            node.setScaleX(1.0);
+            node.setScaleY(1.0);
+        });
+        both.play();
     }
 
     /** Counts a number up from zero, e.g. the balance, ending with the given suffix. */
