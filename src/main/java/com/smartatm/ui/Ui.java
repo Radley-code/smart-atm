@@ -1,0 +1,148 @@
+package com.smartatm.ui;
+
+import javafx.animation.FadeTransition;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.ParallelTransition;
+import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
+import javafx.beans.property.LongProperty;
+import javafx.beans.property.SimpleLongProperty;
+import javafx.geometry.Insets;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
+
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
+/** Small shared helpers: formatting, widget factories and reusable animations. */
+final class Ui {
+
+    static final String CSS = Ui.class.getResource("/smartatm.css").toExternalForm();
+    static final DateTimeFormatter DATE_TIME =
+            DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm", Locale.ENGLISH);
+
+    private Ui() { }
+
+    // ---------- Formatting ----------
+
+    /** 250000 becomes "250 000". */
+    static String money(long amount) {
+        return String.format(Locale.ROOT, "%,d", amount).replace(',', ' ');
+    }
+
+    /** Reads a whole amount typed by the customer; returns -1 when empty or invalid. */
+    static long parseAmount(String text) {
+        String digits = text == null ? "" : text.replace(" ", "").trim();
+        if (!digits.matches("\\d{1,9}")) {
+            return -1;
+        }
+        return Long.parseLong(digits);
+    }
+
+    // ---------- Widget factories ----------
+
+    static Label label(String text, String... styleClasses) {
+        Label label = new Label(text);
+        label.getStyleClass().addAll(styleClasses);
+        return label;
+    }
+
+    static Button button(String text, String... styleClasses) {
+        Button button = new Button(text);
+        button.getStyleClass().addAll(styleClasses);
+        return button;
+    }
+
+    static VBox card(double spacing, Node... children) {
+        VBox box = new VBox(spacing, children);
+        box.getStyleClass().add("sa-card");
+        box.setPadding(new Insets(22));
+        return box;
+    }
+
+    /** A row of quick-amount buttons that fill the given text field. */
+    static FlowPane chips(long[] amounts, TextField target) {
+        FlowPane flow = new FlowPane(8, 8);
+        for (long amount : amounts) {
+            Button chip = button(money(amount), "sa-chip");
+            chip.setFocusTraversable(false);
+            chip.setOnAction(e -> target.setText(String.valueOf(amount)));
+            flow.getChildren().add(chip);
+        }
+        return flow;
+    }
+
+    /** Only digits, and at most maxLength of them. */
+    static void restrictToDigits(TextField field, int maxLength) {
+        field.setTextFormatter(new TextFormatter<>(change -> {
+            String text = change.getControlNewText();
+            return text.matches("\\d*") && text.length() <= maxLength ? change : null;
+        }));
+    }
+
+    /** Stops a region's children from painting outside its own bounds. */
+    static void clipToBounds(Region region) {
+        Rectangle clip = new Rectangle();
+        clip.widthProperty().bind(region.widthProperty());
+        clip.heightProperty().bind(region.heightProperty());
+        region.setClip(clip);
+    }
+
+    // ---------- Animations ----------
+
+    /** Fades a node in while it glides up from fromY pixels below its final position. */
+    static void slideFadeIn(Node node, double fromY, int millis, int delayMillis) {
+        node.setOpacity(0);
+        node.setTranslateY(fromY);
+        FadeTransition fade = new FadeTransition(Duration.millis(millis), node);
+        fade.setToValue(1);
+        TranslateTransition glide = new TranslateTransition(Duration.millis(millis), node);
+        glide.setToY(0);
+        glide.setInterpolator(Interpolator.EASE_OUT);
+        ParallelTransition both = new ParallelTransition(fade, glide);
+        both.setDelay(Duration.millis(delayMillis));
+        both.play();
+    }
+
+    /** A quick left-right shake, used to signal a rejected action. */
+    static void shake(Node node) {
+        TranslateTransition shake = new TranslateTransition(Duration.millis(55), node);
+        shake.setFromX(-9);
+        shake.setToX(9);
+        shake.setCycleCount(6);
+        shake.setAutoReverse(true);
+        shake.setOnFinished(e -> node.setTranslateX(0));
+        shake.play();
+    }
+
+    /** Counts a number up from zero, e.g. the balance, ending with the given suffix. */
+    static void countUp(Label label, long target, String suffix) {
+        LongProperty value = new SimpleLongProperty(0);
+        value.addListener((obs, old, now) -> label.setText(money(now.longValue()) + suffix));
+        label.setText(money(0) + suffix);
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO, new KeyValue(value, 0L)),
+                new KeyFrame(Duration.millis(850), new KeyValue(value, target, Interpolator.EASE_OUT)));
+        timeline.play();
+    }
+
+    /** Smoothly fills a progress bar from empty to the target (0.0 - 1.0). */
+    static void fillProgress(ProgressBar bar, double target) {
+        bar.setProgress(0);
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.millis(750),
+                        new KeyValue(bar.progressProperty(), target, Interpolator.EASE_OUT)));
+        timeline.play();
+    }
+}
