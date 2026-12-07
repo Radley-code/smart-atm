@@ -7,8 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.util.Optional;
@@ -42,13 +41,12 @@ final class TransferPanel extends Panel {
         formCard = Ui.card(14, Ui.label("RECIPIENT", "sa-eyebrow"), cardField,
                 Ui.label("AMOUNT", "sa-eyebrow"), Ui.chips(QUICK, amountField), amountField, go);
         formCard.setPrefWidth(400);
-        formCard.setMinWidth(360);
+        formCard.setMinWidth(0);
         formCard.setMaxWidth(420);
 
         VBox printer = Ui.card(12, Ui.label("RECEIPT", "sa-eyebrow"), receipt);
 
-        HBox body = new HBox(20, formCard, printer);
-        HBox.setHgrow(printer, Priority.ALWAYS);
+        StackPane body = Ui.responsiveRow(720, formCard, printer);
 
         getChildren().addAll(heading("Transfer money", "Send money to another Smart ATM account."), body);
     }

@@ -3,8 +3,7 @@ package com.smartatm.ui;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 /** Cash deposit with an instantly printed receipt. */
@@ -34,13 +33,12 @@ final class DepositPanel extends Panel {
         formCard = Ui.card(14, Ui.label("CHOOSE AN AMOUNT", "sa-eyebrow"),
                 Ui.chips(QUICK, amountField), amountField, note, go);
         formCard.setPrefWidth(400);
-        formCard.setMinWidth(360);
+        formCard.setMinWidth(0);
         formCard.setMaxWidth(420);
 
         VBox printer = Ui.card(12, Ui.label("RECEIPT", "sa-eyebrow"), receipt);
 
-        HBox body = new HBox(20, formCard, printer);
-        HBox.setHgrow(printer, Priority.ALWAYS);
+        StackPane body = Ui.responsiveRow(720, formCard, printer);
 
         getChildren().addAll(heading("Deposit cash", "Add money to your account."), body);
     }

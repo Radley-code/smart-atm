@@ -14,6 +14,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -42,14 +43,22 @@ final class LoginView extends StackPane {
     private final LogoView heroLogo = new LogoView(112);
     private final List<Animation> loops = new ArrayList<>();
     private VBox loginCard;
+    private StackPane brand;
+    private StackPane form;
+    private HBox split;
 
     LoginView(BankService bank, Consumer<Account> onSuccess) {
         this.bank = bank;
         this.onSuccess = onSuccess;
         getStyleClass().add("sa-app-bg");
 
-        HBox split = new HBox(brandPane(), formPane());
+        brand = brandPane();
+        form = formPane();
+        split = new HBox(brand, form);
         getChildren().add(split);
+        split.widthProperty().addListener((obs, oldWidth, newWidth) ->
+                updateResponsiveLayout(newWidth.doubleValue()));
+        updateResponsiveLayout(getWidth());
 
         // Run the endless animations only while this screen is actually on display.
         sceneProperty().addListener((obs, oldScene, newScene) -> {
@@ -123,7 +132,7 @@ final class LoginView extends StackPane {
     private StackPane formPane() {
         StackPane pane = new StackPane();
         pane.setPrefWidth(500);
-        pane.setMinWidth(470);
+        pane.setMinWidth(0);
         pane.setMaxWidth(520);
         pane.setPadding(new Insets(24));
 
@@ -151,10 +160,32 @@ final class LoginView extends StackPane {
                 Ui.label("Enter your card number, then your PIN.", "sa-muted"),
                 cardField, pinField, keypad(), status, signIn);
         loginCard.setPadding(new Insets(28, 30, 26, 30));
+        loginCard.setMinWidth(0);
         loginCard.setMaxSize(400, Region.USE_PREF_SIZE);
 
-        pane.getChildren().add(loginCard);
+        ScrollPane loginScroll = new ScrollPane(loginCard);
+        loginScroll.setFitToWidth(true);
+        loginScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        loginScroll.setMinSize(0, 0);
+        loginScroll.setMaxSize(400, Double.MAX_VALUE);
+        loginScroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+        pane.getChildren().add(loginScroll);
         return pane;
+    }
+
+    private void updateResponsiveLayout(double width) {
+        boolean compact = width < 900;
+        brand.setVisible(!compact);
+        brand.setManaged(!compact);
+        HBox.setHgrow(form, compact ? Priority.ALWAYS : Priority.NEVER);
+        form.setPrefWidth(compact ? width : 500);
+        form.setMaxWidth(compact ? Double.MAX_VALUE : 520);
+        form.setPadding(width < 480 ? new Insets(12) : new Insets(24));
+        if (loginCard != null) {
+            loginCard.setPadding(width < 480
+                    ? new Insets(20, 18, 18, 18)
+                    : new Insets(28, 30, 26, 30));
+        }
     }
 
     private GridPane keypad() {

@@ -7,8 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.util.Map;
@@ -42,15 +41,14 @@ final class WithdrawPanel extends Panel {
         formCard = Ui.card(14, Ui.label("CHOOSE AN AMOUNT", "sa-eyebrow"),
                 Ui.chips(QUICK, amountField), amountField, feeInfo, go);
         formCard.setPrefWidth(400);
-        formCard.setMinWidth(360);
+        formCard.setMinWidth(0);
         formCard.setMaxWidth(420);
 
         breakdown.setMaxWidth(Double.MAX_VALUE);
         breakdown.setAlignment(Pos.CENTER);
         VBox machine = Ui.card(12, Ui.label("CASH DISPENSER", "sa-eyebrow"), dispenser, breakdown, receipt);
 
-        HBox body = new HBox(20, formCard, machine);
-        HBox.setHgrow(machine, Priority.ALWAYS);
+        StackPane body = Ui.responsiveRow(720, formCard, machine);
 
         getChildren().addAll(
                 heading("Withdraw cash", "We dispense 10 000, 5 000, 2 000 and 1 000 FCFA notes."), body);

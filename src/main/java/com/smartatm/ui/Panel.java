@@ -1,5 +1,6 @@
 package com.smartatm.ui;
 
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 /** Base class for every screen inside the dashboard. */
@@ -16,6 +17,8 @@ abstract class Panel extends VBox {
     void onShow() { }
 
     protected static VBox heading(String title, String subtitle) {
-        return new VBox(4, Ui.label(title, "sa-title"), Ui.label(subtitle, "sa-muted"));
+        Label description = Ui.label(subtitle, "sa-muted");
+        description.setWrapText(true);
+        return new VBox(4, Ui.label(title, "sa-title"), description);
     }
 }

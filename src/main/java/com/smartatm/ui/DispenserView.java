@@ -29,12 +29,15 @@ final class DispenserView extends VBox {
 
     private final Pane notesPane = new Pane();
     private final Label caption = Ui.label("Ready", "sa-muted");
+    private final Rectangle slot = new Rectangle(WIDTH, 14);
+    private double scale = 1;
 
     DispenserView() {
         super(10);
         setAlignment(Pos.TOP_CENTER);
+        setMinWidth(0);
+        setMaxWidth(Double.MAX_VALUE);
 
-        Rectangle slot = new Rectangle(WIDTH, 14);
         slot.setArcWidth(14);
         slot.setArcHeight(14);
         slot.setFill(Color.web("#05080F"));
@@ -45,8 +48,25 @@ final class DispenserView extends VBox {
         notesPane.setPrefSize(WIDTH, HEIGHT);
         notesPane.setMaxSize(WIDTH, HEIGHT);
         notesPane.setClip(new Rectangle(WIDTH, HEIGHT));
+        widthProperty().addListener((obs, oldWidth, newWidth) -> resizeDispenser(newWidth.doubleValue()));
 
         getChildren().addAll(slot, notesPane, caption);
+    }
+
+    private void resizeDispenser(double availableWidth) {
+        if (availableWidth <= 0) {
+            return;
+        }
+        double width = Math.min(WIDTH, Math.max(220, availableWidth));
+        scale = width / WIDTH;
+        double height = HEIGHT * scale;
+        slot.setWidth(width);
+        slot.setArcWidth(14 * scale);
+        slot.setArcHeight(14 * scale);
+        notesPane.setMinSize(width, height);
+        notesPane.setPrefSize(width, height);
+        notesPane.setMaxSize(width, height);
+        notesPane.setClip(new Rectangle(width, height));
     }
 
     void reset() {
@@ -66,15 +86,18 @@ final class DispenserView extends VBox {
         });
 
         int shown = Math.min(values.size(), MAX_VISIBLE);
+        double noteWidth = NOTE_W * scale;
+        double noteHeight = NOTE_H * scale;
         ParallelTransition all = new ParallelTransition();
         for (int i = 0; i < shown; i++) {
-            StackPane note = banknote(values.get(i));
-            double x = shown == 1 ? (WIDTH - NOTE_W) / 2 : 14 + i * (WIDTH - 28 - NOTE_W) / (shown - 1);
-            double y = 14 + (i % 2) * 16;
+            StackPane note = banknote(values.get(i), scale);
+            double x = shown == 1 ? (WIDTH * scale - noteWidth) / 2
+                    : 14 * scale + i * (WIDTH * scale - 28 * scale - noteWidth) / (shown - 1);
+            double y = 14 * scale + (i % 2) * 16 * scale;
             note.setLayoutX(x);
             note.setLayoutY(y);
             note.setRotate(i % 2 == 0 ? -3 : 3);
-            note.setTranslateY(-(y + NOTE_H + 12));   // starts hidden above the slot
+            note.setTranslateY(-(y + noteHeight + 12 * scale));
             note.setOpacity(0);
             notesPane.getChildren().add(note);
 
@@ -94,29 +117,33 @@ final class DispenserView extends VBox {
                 + (extra > 0 ? "  (" + extra + " more not shown)" : ""));
     }
 
-    private static StackPane banknote(int value) {
-        Rectangle body = new Rectangle(NOTE_W, NOTE_H);
+    private static StackPane banknote(int value, double scale) {
+        double width = NOTE_W * scale;
+        double height = NOTE_H * scale;
+        Rectangle body = new Rectangle(width, height);
         body.setArcWidth(10);
         body.setArcHeight(10);
         body.setFill(colourFor(value));
 
-        Rectangle frame = new Rectangle(NOTE_W - 12, NOTE_H - 12);
+        Rectangle frame = new Rectangle(width - 12 * scale, height - 12 * scale);
         frame.setArcWidth(6);
         frame.setArcHeight(6);
         frame.setFill(Color.TRANSPARENT);
         frame.setStroke(Color.rgb(255, 255, 255, 0.35));
 
         Label amount = new Label(Ui.money(value));
-        amount.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px;");
+        amount.setStyle("-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: "
+                + Math.max(10, 16 * scale) + "px;");
         Label unit = new Label("FCFA");
-        unit.setStyle("-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 10px;");
+        unit.setStyle("-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: "
+                + Math.max(8, 10 * scale) + "px;");
         VBox text = new VBox(0, amount, unit);
         text.setAlignment(Pos.CENTER);
 
         StackPane note = new StackPane(body, frame, text);
-        note.setMinSize(NOTE_W, NOTE_H);
-        note.setPrefSize(NOTE_W, NOTE_H);
-        note.setMaxSize(NOTE_W, NOTE_H);
+        note.setMinSize(width, height);
+        note.setPrefSize(width, height);
+        note.setMaxSize(width, height);
         note.setEffect(new DropShadow(10, Color.rgb(0, 0, 0, 0.45)));
         return note;
     }

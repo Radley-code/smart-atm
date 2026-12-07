@@ -17,7 +17,10 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -69,6 +72,44 @@ final class Ui {
         box.getStyleClass().add("sa-card");
         box.setPadding(new Insets(22));
         return box;
+    }
+
+    /** Switches a row of cards to a vertical stack when there is not enough width. */
+    static StackPane responsiveRow(double breakpoint, Node... children) {
+        HBox row = new HBox(18);
+        VBox column = new VBox(18);
+        StackPane wrapper = new StackPane();
+        wrapper.setMaxWidth(Double.MAX_VALUE);
+        row.setMaxWidth(Double.MAX_VALUE);
+        column.setMaxWidth(Double.MAX_VALUE);
+
+        for (Node child : children) {
+            if (child instanceof Region region) {
+                region.setMinWidth(0);
+                region.setMaxWidth(Double.MAX_VALUE);
+            }
+            HBox.setHgrow(child, Priority.ALWAYS);
+        }
+
+        Runnable updateLayout = () -> {
+            boolean narrow = wrapper.getWidth() < breakpoint;
+            Node activeLayout = wrapper.getChildren().isEmpty() ? null : wrapper.getChildren().get(0);
+            if ((narrow && activeLayout == column) || (!narrow && activeLayout == row)) {
+                return;
+            }
+            row.getChildren().clear();
+            column.getChildren().clear();
+            if (narrow) {
+                column.getChildren().setAll(children);
+                wrapper.getChildren().setAll(column);
+            } else {
+                row.getChildren().setAll(children);
+                wrapper.getChildren().setAll(row);
+            }
+        };
+        wrapper.widthProperty().addListener((obs, oldWidth, newWidth) -> updateLayout.run());
+        updateLayout.run();
+        return wrapper;
     }
 
     /** A row of quick-amount buttons that fill the given text field. */

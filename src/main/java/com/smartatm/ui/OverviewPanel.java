@@ -2,10 +2,12 @@ package com.smartatm.ui;
 
 import com.smartatm.model.Account;
 import com.smartatm.model.Transaction;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
@@ -37,15 +39,19 @@ final class OverviewPanel extends Panel {
                 + Account.maskCardNumber(account.getCardNumber()), "sa-muted");
         VBox accountCard = Ui.card(8, Ui.label("ACCOUNT HOLDER", "sa-eyebrow"), owner, details);
 
-        HBox middle = new HBox(18, limitCard, accountCard);
-        HBox.setHgrow(limitCard, Priority.ALWAYS);
-        HBox.setHgrow(accountCard, Priority.ALWAYS);
-        limitCard.setMaxWidth(Double.MAX_VALUE);
-        accountCard.setMaxWidth(Double.MAX_VALUE);
+        StackPane middle = Ui.responsiveRow(700, limitCard, accountCard);
 
         VBox recentCard = Ui.card(6, Ui.label("RECENT ACTIVITY", "sa-eyebrow"), recent);
 
-        getChildren().addAll(heading("Overview", "Your account at a glance."), balanceCard, middle, recentCard);
+        Button logout = Ui.button("Sign out", "sa-ghost");
+        logout.setOnAction(e -> s.logout().run());
+        FlowPane titleRow = new FlowPane(12, 12, heading("Overview", "Your account at a glance."), logout);
+        titleRow.setMaxWidth(Double.MAX_VALUE);
+
+        getChildren().addAll(titleRow, balanceCard, middle, recentCard);
+        balance.setWrapText(true);
+        widthProperty().addListener((obs, oldWidth, newWidth) ->
+                balance.setStyle(newWidth.doubleValue() < 500 ? "-fx-font-size: 32px;" : ""));
     }
 
     @Override
