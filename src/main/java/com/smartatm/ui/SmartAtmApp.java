@@ -38,8 +38,8 @@ public class SmartAtmApp extends Application {
         scene.getStylesheets().add(Ui.CSS);
 
         stage.setTitle("Smart ATM");
-        stage.setMinWidth(1040);
-        stage.setMinHeight(700);
+        stage.setMinWidth(360);
+        stage.setMinHeight(560);
         stage.setScene(scene);
         try {
             stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/logo.png"))));

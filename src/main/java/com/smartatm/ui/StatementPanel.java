@@ -52,8 +52,12 @@ final class StatementPanel extends Panel {
         icon.setAlignment(Pos.CENTER);
 
         Label description = Ui.label(t.description(), "sa-row-title");
+        description.setWrapText(true);
         Label when = Ui.label(Ui.DATE_TIME.format(t.timestamp()) + "  ·  " + t.id(), "sa-muted-small");
+        when.setWrapText(true);
         VBox text = new VBox(3, description, when);
+        text.setMinWidth(0);
+        HBox.setHgrow(text, Priority.ALWAYS);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
